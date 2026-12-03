@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ── Brand palette ─────────────────────────────────────────────────
+   Edit these values to re-theme the entire site. */
+@theme {
+  --color-ivory: #faf7f2;
+  --color-linen: #f3ede4;
+  --color-sand: #e5dccf;
+  --color-ink: #2b2724;
+  --color-stone: #6b625a;
+  --color-clay: #9a5435;
+  --color-clay-dark: #7c4129;
+  --color-clay-light: #e0a27f;
+  --color-sage: #66745f;
+  --color-espresso: #2f2a26;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[data-menu-open="true"] {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-clay);
+  color: white;
+}
+
+/* Long-form text for policy, about and FAQ pages */
+@layer components {
+  .prose-page {
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .prose-page > * + * {
+    margin-top: 1rem;
+  }
+  .prose-page h2 {
+    margin-top: 2.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.25;
+    scroll-margin-top: 6rem;
+  }
+  .prose-page h3 {
+    margin-top: 1.75rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .prose-page p,
+  .prose-page li {
+    color: #4a433d;
+  }
+  .prose-page ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-page ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-page li + li {
+    margin-top: 0.4rem;
+  }
+  .prose-page a {
+    color: var(--color-clay);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-page strong {
+    color: var(--color-ink);
+  }
+  .prose-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-page th,
+  .prose-page td {
+    border-bottom: 1px solid var(--color-sand);
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-page th {
+    font-weight: 700;
+  }
+}
